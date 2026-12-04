@@ -23,6 +23,8 @@ namespace Data_Hospital.Entities
         [Required]
         [Phone]
         public string PhoneNumber { get; set; }
+        public User? User { get; set; }
+        public Guid? UserId { get; set; }
         public ICollection<DoctorPatient> Doctors { get; set; } = new List<DoctorPatient>();
     }
 }

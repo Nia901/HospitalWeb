@@ -35,6 +35,8 @@ namespace Data_Hospital.Entities
         public int HospitalId { get; set; }
 
         public Hospital Hospital { get; set; }
+        public User? User { get; set; }
+        public Guid? UserId { get; set; }
         public ICollection<DoctorPatient> Patients { get; set; }=new List<DoctorPatient>();
     }
 }

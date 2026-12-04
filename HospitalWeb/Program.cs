@@ -1,6 +1,8 @@
 using Data_Hospital;
+using Data_Hospital.Entities;
 using Hospital_Manager.Core.Interfaces;
 using Hospital_Manager.Core.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace HospitalWeb
@@ -15,6 +17,9 @@ namespace HospitalWeb
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<HospitalDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddIdentity<User, IdentityRole<Guid>>()
+                .AddEntityFrameworkStores<HospitalDbContext>()
+                .AddDefaultTokenProviders();
             builder.Services.AddScoped<IHospitalService,HospitalService>();
             builder.Services.AddScoped<IDoctorService,DoctorService>();
             builder.Services.AddScoped<IPatientService,PatientService>();
@@ -34,6 +39,7 @@ namespace HospitalWeb
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(

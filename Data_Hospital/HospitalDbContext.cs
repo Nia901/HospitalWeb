@@ -1,5 +1,7 @@
 ﻿using Data_Hospital.Configurations;
 using Data_Hospital.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -9,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Data_Hospital
 {
-    public class HospitalDbContext:DbContext
+    public class HospitalDbContext: IdentityDbContext<User, IdentityRole<Guid>, Guid>
     {
         public HospitalDbContext(DbContextOptions<HospitalDbContext> options):base(options)
         {
@@ -48,6 +50,7 @@ namespace Data_Hospital
             modelBuilder.ApplyConfiguration(new DoctorConfiguration());
             modelBuilder.ApplyConfiguration(new PatientConfiguration());
             modelBuilder.ApplyConfiguration(new DoctorPatientConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
     }
 }
