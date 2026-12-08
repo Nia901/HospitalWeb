@@ -1,0 +1,34 @@
+﻿<ul class="navbar-nav">
+    @if(User.Identity?.IsAuthenticated==true)
+    {
+        <li class="nav-item">
+            <span class="nav-link text-dark">
+                Zdravei, @User.Identity.Name!
+            </span>
+        </li>
+
+        <li class="nav-item">
+            <form asp-controller="Account"
+            asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-link nav-link text-dark">
+            Izhod
+        </button>
+        </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark"
+            asp-controller="Account" asp-action="Register">
+        Registraciq
+        </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-linl text-dark"
+            asp-controller="Account" asp-action="Login">
+        Vhod</a>
+        </li>
+    }
+</ul>
