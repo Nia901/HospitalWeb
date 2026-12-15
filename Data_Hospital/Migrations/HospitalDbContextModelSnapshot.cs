@@ -42,6 +42,9 @@ namespace Data_Hospital.Migrations
                     b.Property<int>("HospitalId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -76,6 +79,7 @@ namespace Data_Hospital.Migrations
                             Email = "johnsmith@abv.bg",
                             FirstName = "Dr. John",
                             HospitalId = 1,
+                            IsAccepted = true,
                             LastName = "Smith",
                             PhoneNumber = "0888 123 456",
                             Specialty = "Cardiology"
@@ -86,6 +90,7 @@ namespace Data_Hospital.Migrations
                             Email = "kirlimanolov@abv.bg",
                             FirstName = "Dr. Kiril",
                             HospitalId = 2,
+                            IsAccepted = true,
                             LastName = "Manolov",
                             PhoneNumber = "0888 123 457",
                             Specialty = "Neurology"
@@ -96,6 +101,7 @@ namespace Data_Hospital.Migrations
                             Email = "petarjohnson@abv.bg",
                             FirstName = "Dr. Peter",
                             HospitalId = 3,
+                            IsAccepted = true,
                             LastName = "Jonhson",
                             PhoneNumber = "0888 123 459",
                             Specialty = "Dermatology"
@@ -490,7 +496,8 @@ namespace Data_Hospital.Migrations
 
                     b.HasOne("Data_Hospital.Entities.User", "User")
                         .WithOne("Doctor")
-                        .HasForeignKey("Data_Hospital.Entities.Doctor", "UserId");
+                        .HasForeignKey("Data_Hospital.Entities.Doctor", "UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Hospital");
 
@@ -520,7 +527,8 @@ namespace Data_Hospital.Migrations
                 {
                     b.HasOne("Data_Hospital.Entities.User", "User")
                         .WithOne("Patient")
-                        .HasForeignKey("Data_Hospital.Entities.Patient", "UserId");
+                        .HasForeignKey("Data_Hospital.Entities.Patient", "UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("User");
                 });

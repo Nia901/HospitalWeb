@@ -2,12 +2,14 @@
 using Data_Hospital.Entities;
 using Hospital_Manager.Core.Interfaces;
 using HospitalWeb.ViewModels.Patient;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace HospitalWeb.Controllers
 {
+    [Authorize(Roles = "Admin, Doctor")]
     public class PatientController : Controller
     {
         private readonly IPatientService patientService;

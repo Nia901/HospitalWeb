@@ -10,7 +10,7 @@ namespace Data_Hospital.Configurations
 {
     public static class IdentitySeeder//"Hosp!2026_T"
     {
-        public static async Task SeedRoleAsync(RoleManager<IdentityRole<Guid>> roleManager)
+        public static async Task SeedRolesAsync(RoleManager<IdentityRole<Guid>> roleManager)
         {
             string[] roles = { "Admin", "Doctor", "Patient" };
             foreach (var item in roles)

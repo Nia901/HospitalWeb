@@ -3,11 +3,13 @@ using Data_Hospital.Entities;
 using Hospital_Manager.Core.Interfaces;
 using HospitalWeb.Models;
 using HospitalWeb.ViewModels.Hospital;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HospitalWeb.Controllers
 {
+    [Authorize]
     public class HospitalController : Controller
     {
         private readonly IHospitalService hospitalService;
@@ -15,7 +17,7 @@ namespace HospitalWeb.Controllers
         {
             this.hospitalService = hospitalService;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index(string? search,int?minBeds,string?sortOrder)
         {
             var hospitals = await hospitalService.GetAllHospitalsAsync(search,minBeds,sortOrder);
@@ -39,6 +41,7 @@ namespace HospitalWeb.Controllers
             ViewBag.SortOrder = sortOrder;
             return View(model);
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var hospital = await hospitalService.GetHospitalByIdAsync(id);
@@ -60,11 +63,13 @@ namespace HospitalWeb.Controllers
             };
             return View(model);
         }
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(HospitalCreateViewModel model)
         {
             if (ModelState.IsValid)
@@ -85,6 +90,7 @@ namespace HospitalWeb.Controllers
             
             return View(model);
         }
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var hospital = await hospitalService.GetHospitalByIdAsync(id);
@@ -106,6 +112,7 @@ namespace HospitalWeb.Controllers
             return View(model);
         }
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id,HospitalEditViewModel model)
         {
             if (id!=model.Id)
@@ -132,6 +139,7 @@ namespace HospitalWeb.Controllers
             }
             return View(model);
         }
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var hospital = await hospitalService.GetHospitalByIdAsync(id);
@@ -148,6 +156,7 @@ namespace HospitalWeb.Controllers
         }
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             try

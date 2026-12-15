@@ -21,6 +21,6 @@ namespace HospitalWeb.ViewModels.User
         [Required]
         [DataType(DataType.Password)]
         [Compare("Password")]
-        public string ConfirmedPassword { get; set; }=string.Empty;
+        public string ConfirmPassword { get; set; } = string.Empty;
     }
 }

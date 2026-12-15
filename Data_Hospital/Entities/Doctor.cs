@@ -38,5 +38,6 @@ namespace Data_Hospital.Entities
         public User? User { get; set; }
         public Guid? UserId { get; set; }
         public ICollection<DoctorPatient> Patients { get; set; }=new List<DoctorPatient>();
+        public bool IsAccepted { get; set; } = false;
     }
 }

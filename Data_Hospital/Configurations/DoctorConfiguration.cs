@@ -36,6 +36,11 @@ namespace Data_Hospital.Configurations
                 .HasForeignKey(d => d.HospitalId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(d => d.User)
+                .WithOne(u => u.Doctor)
+                .HasForeignKey<Doctor>(d => d.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasData(
                 new Doctor
                 {
@@ -45,7 +50,8 @@ namespace Data_Hospital.Configurations
                     Specialty = "Cardiology",
                     Email="johnsmith@abv.bg",
                     PhoneNumber = "0888 123 456",
-                    HospitalId = 1
+                    HospitalId = 1,
+                    IsAccepted=true
                 },
                new Doctor
                {
@@ -55,7 +61,8 @@ namespace Data_Hospital.Configurations
                    Specialty = "Neurology",
                    Email = "kirlimanolov@abv.bg",
                    PhoneNumber = "0888 123 457",
-                   HospitalId = 2
+                   HospitalId = 2,
+                   IsAccepted = true
                },
                 new Doctor
                 {
@@ -65,7 +72,8 @@ namespace Data_Hospital.Configurations
                     Specialty = "Dermatology",
                     Email = "petarjohnson@abv.bg",
                     PhoneNumber = "0888 123 459",
-                    HospitalId = 3
+                    HospitalId = 3,
+                    IsAccepted = true
                 }
             );
         }

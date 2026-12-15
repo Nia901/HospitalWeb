@@ -1,4 +1,5 @@
 using Data_Hospital;
+using Data_Hospital.Configurations;
 using Data_Hospital.Entities;
 using Hospital_Manager.Core.Interfaces;
 using Hospital_Manager.Core.Services;
@@ -9,7 +10,7 @@ namespace HospitalWeb
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)//!!!!!!!!!!!!!!!!
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -24,15 +25,29 @@ namespace HospitalWeb
             builder.Services.AddScoped<IDoctorService,DoctorService>();
             builder.Services.AddScoped<IPatientService,PatientService>();
             var app = builder.Build();
-            
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+
+                var roleManager = services
+                    .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+
+                var userManager = services
+                    .GetRequiredService<UserManager<User>>();
+
+                await IdentitySeeder.SeedRolesAsync(roleManager);
+
+                await IdentitySeeder.SeedAdminAsync(
+                    userManager, app.Configuration["Admin:Password"]!);
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
-            {
-                app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-                app.UseHsts();
-            }
+                {
+                    app.UseExceptionHandler("/Home/Error");
+                    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                    app.UseHsts();
+                }
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
