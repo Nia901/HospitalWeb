@@ -46,6 +46,40 @@
         <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
     </div>
 
+    <div class="mb-3">
+        <label asp-for="Role">Registraciq kato</label>
+        <select asp-for="Role" class="form-select" id="roleSelect">
+            <option value="">Izberete rolq</option>
+            <option value="Patient">Pacient</option>
+            <option value="Doctor">Doctor</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber">Telefon</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div id="doctorFields" style="display:none;">
+        <div class="mb-3">
+            <label asp-for="Specialty">Specialnost</label>
+            <input asp-for="Specialty" class="form-control" />
+            <span asp-validation-for="Specialty" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HospitalId">Bolnitsa</label>
+            <select asp-for="HospitalId"
+            asp-items="ViewBag.Hospitals"
+            class="form-select">
+        <option value="">Izberete bolnitsa</option>
+        </select>
+            <span asp-validation-for="HospitalId" class="text-danger"></span>
+        </div>
+    </div>
+
     <button type="submit" class="btn btn-primary">Registraciq</button>
 
     <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">

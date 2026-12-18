@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.AspNetCore.Authorization;
 using Hospital_Manager.Core.Interfaces;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Threading.Tasks;
 
 namespace HospitalWeb.Controllers
 {
@@ -61,8 +62,10 @@ namespace HospitalWeb.Controllers
             }
         }
         [HttpGet]
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            //2
+            await PopulateRegisterDropdowns();
             return View();
         }
         [HttpPost]

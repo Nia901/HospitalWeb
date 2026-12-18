@@ -23,8 +23,10 @@ namespace HospitalWeb.ViewModels.User
         [Compare("Password")]
         public string ConfirmPassword { get; set; } = string.Empty;
         [Required]
+        public string Role { get; set; }
+        [Required]
         [Phone]
-        public string PHoneNumber { get; set; } = string.Empty;
+        public string PhoneNumber { get; set; } = string.Empty;
         [StringLength(50)]
         public string? Specialty { get; set; }
         public int? HospitalId { get; set; }
