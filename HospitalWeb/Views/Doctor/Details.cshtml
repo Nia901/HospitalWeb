@@ -65,7 +65,7 @@
     <br />
     <br/>
 </div>
-<h2>Patients</h2>
+@* <h2>Patients</h2>
 @foreach (var patient in Model.Patients)
 {
 
@@ -75,6 +75,24 @@
     <dd class="col-sm-10">
         @Html.DisplayFor(modelItem => patient)
     </dd>
+} *@
+
+@if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+{
+    <h2>Patients</h2>
+    if (Model.Patients.Any())
+    {
+        <select class="form-select">
+            <option selected disabled>View Patients</option>
+            @foreach(var patient in Model.Patients){
+                <option>@patient</option>
+            }
+        </select>
+    }
+    else
+    {
+        <p>No patients</p>
+    }
 }
 <br />
 

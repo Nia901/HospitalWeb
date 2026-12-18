@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.AspNetCore.Authorization;
+using Hospital_Manager.Core.Interfaces;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HospitalWeb.Controllers
 {
@@ -12,6 +14,7 @@ namespace HospitalWeb.Controllers
     {
         private readonly SignInManager<User> signInManager;
         private readonly UserManager<User> userManager;
+        private readonly IHospitalService hospitalService;
 
         public AccountController(
             SignInManager<User> signInManager,
@@ -24,6 +27,12 @@ namespace HospitalWeb.Controllers
         public IActionResult Login()
         {
             return View();
+        }
+
+        //1
+        private async Task PopulateRegisterDropdowns()
+        {
+           ViewBag.Hospitals =new SelectList(await hospitalService.GetAllHospitalsAsync(), "Id", "Name");
         }
 
         [HttpPost]

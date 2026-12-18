@@ -7,8 +7,12 @@
 <h1>Patients</h1>
 
 <p>
-    <a asp-action="Create">Create New Patient</a>
-    <a asp-controller="Hospital" asp-action="Index">Show all hospitals</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create">Create New</a>
+        <text> | </text>
+    }
+    
 </p>
 
 <table class="table">
